@@ -28,6 +28,7 @@ public class EnemyStateSystem : MonoBehaviour
     [SerializeField] private Animator animator;
     [SerializeField] private MovementInput movementInputScript;
     [SerializeField] private EnemyWaveSystem enemyWaveSystem_Ref;
+    [SerializeField] private DissolveShader_Helper dissolveShader_Helper_Ref;
     public event Action<GameObject> OnEnemyDeath;
 
     [SerializeField] public CharacterController controller;
@@ -82,6 +83,7 @@ public class EnemyStateSystem : MonoBehaviour
                 case EnemyState.Dying:
                     // RegisterHitsTaken -> HealthSystem -> Play Anim w/ Trigger -> Set Dying
                     enemyTurnSyst_Ref.RemoveEnemyFromTurnSystem(this.gameObject);
+                    dissolveShader_Helper_Ref.Apply_And_Animate_DissolveMatToChildren(this.gameObject);
                     OnEnemyDeath?.Invoke(this.gameObject); // Event call, picked up by EnemyWaveSystem.cs
                     break;
                 case EnemyState.Dead:
@@ -124,7 +126,9 @@ public class EnemyStateSystem : MonoBehaviour
         GameObject CustomGlobalSystemsGameObj = GameObject.FindGameObjectWithTag("CustomGlobalSystemsGameObjTag");
         enemyTurnSyst_Ref = CustomGlobalSystemsGameObj.GetComponent<EnemyTurnSyst>();
         enemyWaveSystem_Ref = CustomGlobalSystemsGameObj.GetComponent<EnemyWaveSystem>();
-        if (plrRef == null || enemyTurnSyst_Ref == null)
+        dissolveShader_Helper_Ref = CustomGlobalSystemsGameObj.GetComponent<DissolveShader_Helper>();
+
+        if (plrRef == null || enemyTurnSyst_Ref == null || dissolveShader_Helper_Ref == null)
         {
             print("Error w/ initialization of refrences!");
         }

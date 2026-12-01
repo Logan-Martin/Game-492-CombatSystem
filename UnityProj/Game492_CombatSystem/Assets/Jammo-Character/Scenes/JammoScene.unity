@@ -1549,6 +1549,7 @@ GameObject:
   - component: {fileID: 739120678}
   - component: {fileID: 739120677}
   - component: {fileID: 739120679}
+  - component: {fileID: 739120680}
   m_Layer: 0
   m_Name: GlobalSystems_GameObj
   m_TagString: CustomGlobalSystemsGameObjTag
@@ -1648,6 +1649,19 @@ MonoBehaviour:
       timeInSecondsToKeepSpawningEnemies: 90
     startWaveSequence_OnGameStart: 1
     cooldownBetweenWaves: 2
+--- !u!114 &739120680
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 739120676}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b03ed49fac71668418998f817a9df905, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DissolveShader_Helper
+  dissolveMat: {fileID: 2100000, guid: 1a50a9ace93fd614db63694d201e262b, type: 2}
 --- !u!1 &790479332
 GameObject:
   m_ObjectHideFlags: 3
@@ -2290,8 +2304,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 963194225}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.06336526, y: 0.000000116989504, z: -0.0000000074279987, w: 0.9979904}
-  m_LocalPosition: {x: 0, y: 1.2099999, z: -4}
+  m_LocalRotation: {x: 0.10410121, y: -0.012821989, z: 0.0013421894, w: 0.9944832}
+  m_LocalPosition: {x: 0.1546916, y: 2.42, z: -5.9980054}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
