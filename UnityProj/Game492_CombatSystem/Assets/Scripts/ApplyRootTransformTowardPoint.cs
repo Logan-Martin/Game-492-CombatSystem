@@ -7,7 +7,7 @@ public class ApplyRootTransformTowardPoint : MonoBehaviour
     public Animator animatorRef;
     public MovementInput movementInput_ScriptRef;
 
-    public void ApplyRootTransOnCharToPoint(Vector3 posToGoTo)
+    public void ApplyRootTransOnCharToPoint(Vector3 posToGoTo, float timeToApply, float speed)
     {
         // bayoneta when attacking
         // faces enemy targ, plays a sliding animation based on dist to travel w/ max slide 
@@ -19,17 +19,18 @@ public class ApplyRootTransformTowardPoint : MonoBehaviour
             movementInput_ScriptRef.blockRotationPlayer = true;
             movementInput_ScriptRef.needToStepAppliedRootMotion = true; // starts in Update()
 
+            movementInput_ScriptRef.timeNeededToPassFor_AppRtMotion = timeToApply;
+            movementInput_ScriptRef.SPEED_AppRtMotion = speed;
+
             // Movement work:
             Vector3 vectorToEnemy = (posToGoTo - this.transform.position);
             if (vectorToEnemy == Vector3.zero)
             {
                 // this means no targ basically
-                movementInput_ScriptRef.SPEED_AppRtMotion = 5f;
-                //movementInput_ScriptRef.desiredMoveDirection = posToGoTo.normalized;
+                movementInput_ScriptRef.desiredMoveDirection = posToGoTo.normalized;
             }
             else
             {
-                movementInput_ScriptRef.SPEED_AppRtMotion = 10f;
                 movementInput_ScriptRef.desiredMoveDirection = vectorToEnemy.normalized;
             }
             //Debug.DrawLine(this.transform.position, this.transform.position + vectorToEnemy, Color.red);

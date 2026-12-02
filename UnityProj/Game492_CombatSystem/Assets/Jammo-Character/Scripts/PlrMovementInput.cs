@@ -40,6 +40,11 @@ public class PlrMovementInput : MonoBehaviour {
         if (!context.performed) { return; } // so below then if it's perf code below will run
         movementInputScript.AttackFunc();
     }
+    public void InputFunc_Dodge(InputAction.CallbackContext context)
+    {
+        if (!context.performed) { return; }
+        movementInputScript.DodgeFunction();
+    }
 
     // -------------- //
 

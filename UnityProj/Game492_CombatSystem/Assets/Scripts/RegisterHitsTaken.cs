@@ -5,6 +5,7 @@ using UnityEngine;
 public class RegisterHitsTaken : MonoBehaviour
 {
     public HealthSystem healthSystemRef;
+    public AttackSystem attackSystemRef;
     string currentTag = "";
     public string strToAllow = "";
     // --- //
@@ -22,6 +23,9 @@ public class RegisterHitsTaken : MonoBehaviour
     {
         if (healthSystemRef.GetHealth() > 0) // if alive check
         {
+            if (attackSystemRef == null) { print("Error: no attackSystem script!");  return; }
+            if (attackSystemRef.dodgeState == DodgeState.Invincible ) { print("Returning early - dodged attack!");  return; }
+
             //print("took hit!");
 
             Transform transform_PARENT = other.gameObject.transform;

@@ -2759,6 +2759,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RegisterHitsTaken
   healthSystemRef: {fileID: 5150848743216915683}
+  attackSystemRef: {fileID: 5783660753878219281}
   strToAllow: PlrAttackHitbox
   hitVFX_Prefab_Ref: {fileID: 8762405910555896786, guid: fcb74f28d107e284e80af037bfec14ca, type: 3}
 --- !u!54 &7353601734181788914
@@ -5638,11 +5639,13 @@ MonoBehaviour:
   attackTargetSystem_ScriptRef: {fileID: 0}
   ApplyRootTransformTowardPoint_ScriptRef: {fileID: 8921087605642141145}
   NonTarg_AppliedRtMotionDist: 5
+  Dodge_AppliedRtMotionDistance: 2
   isThisCharCurrAttacking: 0
   tSinceLastPerfAttack: 0
   tWindowToAllowNextAttack: 1
   lastAttackType: 0
   lastAnimPhase: 0
+  dodgeState: 0
 --- !u!114 &2205320790865364560
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5661,6 +5664,8 @@ MonoBehaviour:
   attackSystem_Ref: {fileID: 5783660753878219281}
   animator: {fileID: 3308064804408871469}
   movementInputScript: {fileID: 3911524810226998752}
+  enemyWaveSystem_Ref: {fileID: 0}
+  dissolveShader_Helper_Ref: {fileID: 0}
   controller: {fileID: 439149783885943699}
 --- !u!114 &3911524810226998752
 MonoBehaviour:
@@ -5681,7 +5686,8 @@ MonoBehaviour:
   needToStepAppliedRootMotion: 0
   SPEED_AppRtMotion: 10
   appliedRootMotion_EndGoal: {x: 0, y: 0, z: 0}
-  stTime_AppRtMotion: 0
+  tSinceStarted_AppliedRootMotion: 0
+  timeNeededToPassFor_AppRtMotion: 2
   desiredMoveDirection: {x: 0, y: 0, z: 0}
   blockRotationPlayer: 0
   desiredRotationSpeed: 0.3

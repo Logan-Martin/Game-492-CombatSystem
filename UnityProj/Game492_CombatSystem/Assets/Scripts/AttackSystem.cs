@@ -17,6 +17,13 @@ public enum CustomAnimationPhaseType
     ActionPhase,
     LeavingPhase,
 }
+public enum DodgeState
+{
+    NotDodging,
+    DodgingButNotInvincible,
+    Invincible,
+}
+
 
 public class AttackSystem : MonoBehaviour
 {
@@ -31,6 +38,7 @@ public class AttackSystem : MonoBehaviour
     public AttackTargetSystem attackTargetSystem_ScriptRef;
     [SerializeField] private ApplyRootTransformTowardPoint ApplyRootTransformTowardPoint_ScriptRef;
     public float NonTarg_AppliedRtMotionDist = 5f;
+    public float Dodge_AppliedRtMotionDistance = 2f;
 
     public bool isThisCharCurrAttacking = false;
 
@@ -40,6 +48,22 @@ public class AttackSystem : MonoBehaviour
 
     public AttackType lastAttackType = AttackType.None; // None, Base, 2nd, 3rd
     public CustomAnimationPhaseType lastAnimPhase = CustomAnimationPhaseType.None;
+    public DodgeState dodgeState = DodgeState.NotDodging;
+    public float tSinceLastDodge = 0f;
+
+    private void ApplyRootTransOnCharToPoint_SendParamToReachTarget_Helper(Vector3 targPos)
+    {
+        float timeToApply = animator.GetCurrentAnimatorClipInfo(0)[0].clip.length / 2; // realistically the length of the attack anim ig if we can't/don't extend it
+        float dist = (targPos - this.gameObject.transform.position).magnitude;
+        float speed = dist / timeToApply;
+
+        if (speed < 0.3f)
+        {
+            speed = 0.3f;
+        }
+
+        ApplyRootTransformTowardPoint_ScriptRef.ApplyRootTransOnCharToPoint(targPos, timeToApply, speed);
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -79,7 +103,7 @@ public class AttackSystem : MonoBehaviour
                 // then move in general forward
                 //Vector3 offset = this.gameObject.transform.forward * NonTarg_AppliedRtMotionDist;
                 //Vector3 computedEndPt = this.gameObject.transform.position + (offset);
-                ApplyRootTransformTowardPoint_ScriptRef.ApplyRootTransOnCharToPoint(plrRef.transform.position);
+                ApplyRootTransOnCharToPoint_SendParamToReachTarget_Helper(plrRef.transform.position);
             }
             else
             {
@@ -89,12 +113,12 @@ public class AttackSystem : MonoBehaviour
                     // then move in general forward
                     Vector3 offset = this.gameObject.transform.forward * NonTarg_AppliedRtMotionDist;
                     Vector3 computedEndPt = this.gameObject.transform.position + (offset);
-                    ApplyRootTransformTowardPoint_ScriptRef.ApplyRootTransOnCharToPoint(computedEndPt);
+                    ApplyRootTransformTowardPoint_ScriptRef.ApplyRootTransOnCharToPoint(computedEndPt, 0.6f, 5f);
                 }
                 else
                 {
-                    // then move toward target player
-                    ApplyRootTransformTowardPoint_ScriptRef.ApplyRootTransOnCharToPoint(targ.transform.position);
+                    // then move toward target
+                    ApplyRootTransOnCharToPoint_SendParamToReachTarget_Helper(targ.transform.position);
                 }
             }
         }
@@ -132,10 +156,6 @@ public class AttackSystem : MonoBehaviour
             print("Action anim event fired but not in cases to catch. String typed wrong?");
         }
         // can attack / do dmg to another now
-
-        // !!!!!
-        movementInputScript_Ref.needToStepAppliedRootMotion = false;
-        movementInputScript_Ref.blockRotationPlayer = false;
     }
     public void AttackAnim_Leaving()
     {
@@ -194,4 +214,48 @@ public class AttackSystem : MonoBehaviour
         punchHitbox_L.SetActive(!punchHitbox_L.activeSelf);
     }
 
+
+
+
+    // --------------- //
+    private void Update()
+    {
+        if (dodgeState != DodgeState.NotDodging && ((Time.time - tSinceLastDodge) >= 3f))
+        {
+            // force fix it as a temp fix to the sometimes plr just breaks movement bc they're stuck in dodging
+            dodgeState = DodgeState.NotDodging;
+            movementInputScript_Ref.ToggleMovement(true);
+        }
+    }
+    public void DoDodgeAction()
+    {
+        print("dodging!");
+        movementInputScript_Ref.ToggleMovement(false);
+        tSinceLastDodge = Time.time;
+
+        if (attackTargetSystem_ScriptRef == null) // FOR ENEMY NOT PLAYER
+        {
+            ApplyRootTransformTowardPoint_ScriptRef.ApplyRootTransOnCharToPoint(plrRef.transform.position, 0.8f, 5f);
+        }
+        else
+        {
+            Vector3 offset = this.gameObject.transform.forward * - 1 * Dodge_AppliedRtMotionDistance; // make negative
+            Vector3 computedEndPt = this.gameObject.transform.position + (offset);
+            ApplyRootTransformTowardPoint_ScriptRef.ApplyRootTransOnCharToPoint(computedEndPt, 0.8f, 5f);
+        }
+        
+        dodgeState = DodgeState.DodgingButNotInvincible;
+        animator.SetTrigger("PlayDodgeAnim");
+    }
+
+    public void DodgeAnim_StartInvincibility() // called in Dodge/Backflip Animation
+    {
+        dodgeState = DodgeState.Invincible;
+    }
+
+    public void DodgeAnim_Leaving() // called on end of Dodge/Backflip Animation
+    {
+        dodgeState = DodgeState.NotDodging;
+        movementInputScript_Ref.ToggleMovement(true);
+    } 
 }

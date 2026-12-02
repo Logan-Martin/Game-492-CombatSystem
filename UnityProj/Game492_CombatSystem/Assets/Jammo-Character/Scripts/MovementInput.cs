@@ -20,10 +20,10 @@ public class MovementInput : MonoBehaviour {
     private HealthSystem healthSystem_Ref;
     //
     public bool needToStepAppliedRootMotion = false;
-    public float SPEED_AppRtMotion = 10f;
+    public float SPEED_AppRtMotion = 5f;
     public Vector3 appliedRootMotion_EndGoal;
-    public float stTime_AppRtMotion = 0;
-    //private float timePassedToAutoStopAppRtMotion = 2f; // in secs
+    public float tSinceStarted_AppliedRootMotion = 0f;
+    public float timeNeededToPassFor_AppRtMotion = 2f; // in secs
 
 
     public Vector3 desiredMoveDirection;
@@ -76,8 +76,17 @@ public class MovementInput : MonoBehaviour {
     {
         if (needToStepAppliedRootMotion == true)
         {
+            tSinceStarted_AppliedRootMotion += Time.deltaTime;
+            if (tSinceStarted_AppliedRootMotion >= timeNeededToPassFor_AppRtMotion)
+            {
+                needToStepAppliedRootMotion = false;
+                tSinceStarted_AppliedRootMotion = 0f;
+                blockRotationPlayer = false;
+                //print("done w/ applied root motion!");
+                return;
+            }
+
             transform.rotation = Quaternion.LookRotation(desiredMoveDirection); // snap
-            
             controller.Move(desiredMoveDirection * Time.deltaTime * SPEED_AppRtMotion);
         }
     }
@@ -222,6 +231,14 @@ public class MovementInput : MonoBehaviour {
                 print("Wrong string given!");
                 // wrong str given
             }
+        }
+    }
+
+    public void DodgeFunction()
+    {
+        if (attackSystem_Ref.dodgeState == DodgeState.NotDodging)
+        {
+            attackSystem_Ref.DoDodgeAction();
         }
     }
 }

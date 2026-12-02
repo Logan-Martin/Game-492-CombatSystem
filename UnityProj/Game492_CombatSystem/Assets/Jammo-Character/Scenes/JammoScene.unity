@@ -3211,8 +3211,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1647635466}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0.11737887, y: 0.8418673, z: -0.20335211, w: -0.48593158}
+  m_LocalPosition: {x: 10.037844, y: 5.7359815, z: 4.997473}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3438,6 +3438,22 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: 9caa3d8a-6b2f-4e8e-8bad-6ede561bd9be
     m_ActionName: UI/TrackedDeviceOrientation
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5006512736820427421}
+        m_TargetAssemblyTypeName: PlrMovementInput, Assembly-CSharp
+        m_MethodName: InputFunc_Dodge
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 87f875b1-230e-4f86-bfb8-32f689a2842a
+    m_ActionName: 'Player/Dodge[/Keyboard/shift]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player
@@ -3741,6 +3757,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RegisterHitsTaken
   healthSystemRef: {fileID: 5006512736820427415}
+  attackSystemRef: {fileID: 5006512736820427412}
   strToAllow: EnemyHitbox
   hitVFX_Prefab_Ref: {fileID: 8762405910555896786, guid: fcb74f28d107e284e80af037bfec14ca, type: 3}
 --- !u!1 &1736418408
@@ -5249,11 +5266,13 @@ MonoBehaviour:
   attackTargetSystem_ScriptRef: {fileID: 5006512736820427419}
   ApplyRootTransformTowardPoint_ScriptRef: {fileID: 5006512736820427420}
   NonTarg_AppliedRtMotionDist: 0
+  Dodge_AppliedRtMotionDistance: 6
   isThisCharCurrAttacking: 0
   tSinceLastPerfAttack: 0
   tWindowToAllowNextAttack: 1
   lastAttackType: 0
   lastAnimPhase: 0
+  dodgeState: 0
 --- !u!95 &5006512736820427414 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 7635726066119915157, guid: bd6ee82c5e06b3f4f86113cbf8261ae1, type: 3}
@@ -5300,7 +5319,8 @@ MonoBehaviour:
   needToStepAppliedRootMotion: 0
   SPEED_AppRtMotion: 10
   appliedRootMotion_EndGoal: {x: 0, y: 0, z: 0}
-  stTime_AppRtMotion: 0
+  tSinceStarted_AppliedRootMotion: 0
+  timeNeededToPassFor_AppRtMotion: 2
   desiredMoveDirection: {x: 0, y: 0, z: 0}
   blockRotationPlayer: 0
   desiredRotationSpeed: 0.3
