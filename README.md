@@ -1,6 +1,6 @@
 # Game-492-Project
 
-I hate pizza!
+I love and hate pizza!
 
 Github Repo for my GAME 492 project.
 
