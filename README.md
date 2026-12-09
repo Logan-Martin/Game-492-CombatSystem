@@ -8,7 +8,15 @@ Github Repo for my GAME 492 project, a 3d combat system inspired by Bayonetta.
 
 ##### Most Recent Update:
 ```
-Ideas to do:
+After Meeting Notes - For the Future!:
+- Describe systems more thoroughly, the specs, what i want from the systems rather than what the systems lend itself to or restrict me to as per Roblox
+	- walk through what the feature looks like from A to B [what happens when XYZ]
+- like for digging example [cool ideas: explicit going from gliding to digging slam attack, attacking auto when letting go of digging when under enemy not attack button, enemy grabbing from under ground]  
+- a high-level system would be good for this combat system. like an overall Character state machine so those edge cases aren't so much an issue. Refactoring.
+```
+
+```
+Before Meeting - Ideas to do:
 X Make dodge actually move player backwards 
 X Fix bug of getting hit during attack breaking player movement
 X Add Hazard avoidance from GAME 330 lab 3
