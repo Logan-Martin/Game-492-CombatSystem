@@ -449,35 +449,46 @@ X Punch animation not playing when pressing X button
 	
 <details>
 <summary>9/16/2026:</summary>
+
+```
 - To Do:
    - Need hitbox on arms and toggle them based on action state
    - Animation transition actually playing [need begin transition and transition back to start. watch out for conditions]
    - Moving Forward:
       - Target dummy w/ Health & OnTrigger Event w/ good feedback [make feel like we're act punching the thing]
          - Say an animation for death, one for taking a hit, and idle  
+```
 </details>
 
 
 <details>
 <summary>9/15/2026:</summary>
-- Added Animations to Animator w/ Transition [Triggers]
+
+```
+   - Added Animations to Animator w/ Transition [Triggers]
    - This is done by having the Animator open, selecting an animation asset [under FBX asset imported], right-clicking inside the Animator, and adding by Selection.
    - Then add a transition of Trigger or Bool or other type. Right-click the AnyState node in Animator, select option to make transition. Unity does most work automatically.
    - Click on Arrow transition made, scroll down to Condition, and add respective transition Trigger or other Type. 
+```
 </details>
 
 <details>
 <summary>9/10/2026:</summary>
+
+```
 - Added PlrAttackSystem script w/ time-sensitive chain outputs
-   - Key thing to work on next: Animation phases w/ animation events. Enum started w/ phases. 
+- Key thing to work on next: Animation phases w/ animation events. Enum started w/ phases. 
 - Cleaned up previous day's formatting.
 - Looked at the params of context from ```InputAction.CallbackContext```
 	- Unity Docs: [https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputAction.CallbackContext.html](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputAction.CallbackContext.html)
+```
 </details>
 
 
 <details>
 <summary>9/9/2026:</summary>
+
+```
 - Notes:
    - Use the same button for punch, cross, and hurricane kick. Change in attack based on presses in succession.
    - (!) It's possible to bake movement into animation but can shouldn't for ease of changing that
@@ -486,11 +497,14 @@ X Punch animation not playing when pressing X button
    - (!) When in attack animation, no movement
    - idea of combo. Within a certain amount of time allow combo.
 - Goal: Implement attack that changes animation based on presses of the same button in succession 
+```
 </details>
 
 
 <details>
 <summary>9/8/2026:</summary>
+
+```
 - Goals:
    - [Done] (!!) Convert Jammo input to use NewInputSystem (Currently uses Old System [Non-GUI-Based])
       - Gamepad support automatic* if done w/ New InputAction system
@@ -534,6 +548,7 @@ X Punch animation not playing when pressing X button
                   }
                }
                ```    
+```
 </details>
 
 
