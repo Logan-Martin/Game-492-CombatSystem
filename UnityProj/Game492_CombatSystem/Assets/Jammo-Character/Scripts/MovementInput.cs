@@ -96,6 +96,7 @@ public class MovementInput : MonoBehaviour {
                 return;
             }
 
+            desiredMoveDirection = Vector3.Scale(desiredMoveDirection, new Vector3(1,0,1) ); // killing the Y component for rotation
             if (attackSystem_Ref.dodgeState != DodgeState.NotDodging) // if dodging
             {
                 transform.rotation = Quaternion.LookRotation(-desiredMoveDirection); // snap

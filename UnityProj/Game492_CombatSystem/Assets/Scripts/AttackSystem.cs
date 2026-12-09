@@ -114,6 +114,7 @@ public class AttackSystem : MonoBehaviour
                     // then move in general forward
                     Vector3 offset = this.gameObject.transform.forward * NonTarg_AppliedRtMotionDist;
                     Vector3 computedEndPt = this.gameObject.transform.position + (offset);
+
                     ApplyRootTransformTowardPoint_ScriptRef.ApplyRootTransOnCharToPoint(computedEndPt, 0.6f, 5f);
                 }
                 else
