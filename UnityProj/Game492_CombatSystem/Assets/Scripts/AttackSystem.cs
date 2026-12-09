@@ -30,6 +30,11 @@ public class AttackSystem : MonoBehaviour
     private GameObject plrRef;
     public Animator animator; //assuming i need this to change anims
                        // CharacterSkinController does ```animator.SetTrigger(str trigger);```
+    public AudioSource audioSource;
+    public AudioClip punch_AudioClip;
+    public AudioClip dodge_AudioClip;
+    [SerializeField] public float pitchVariance = 0.1f;
+
     public MovementInput movementInputScript_Ref; // Note: only for plr, Null checks in code when needed
     public SetTimescaleHelper SetTimescaleHelperRef;
     public GameObject punchHitbox_R;
@@ -130,8 +135,8 @@ public class AttackSystem : MonoBehaviour
     public void AttackAnim_Action(string str)
     {
         lastAnimPhase = CustomAnimationPhaseType.ActionPhase;
-
         isThisCharCurrAttacking = true;
+
 
         //print(str);
         if (str == "" || str == null)
@@ -235,6 +240,10 @@ public class AttackSystem : MonoBehaviour
         //if (this.gameObject.CompareTag("Player")) { print("check toggle movement FALSE"); }
         //movementInputScript_Ref.ToggleMovement(false);
         tSinceLastDodge = Time.time;
+
+        audioSource.pitch = UnityEngine.Random.Range(1f - pitchVariance, 1f + pitchVariance);
+        audioSource.PlayOneShot(dodge_AudioClip);
+
         if (lastAnimPhase != CustomAnimationPhaseType.LeavingPhase) // if not already leaving/cleaned up, clean it up
         {
             AttackAnim_Leaving();

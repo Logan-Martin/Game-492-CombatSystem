@@ -1,12 +1,15 @@
 using Unity.VisualScripting;
 using Unity.VisualScripting.FullSerializer;
 using UnityEngine;
+using UnityEngine.Audio;
 
 public class RegisterHitsTaken : MonoBehaviour
 {
     public HealthSystem healthSystemRef;
     public AttackSystem attackSystemRef;
     public MovementInput MovementInputRef;
+    public AudioSource audioSource;
+
     string currentTag = "";
     public string strToAllow = "";
     // --- //
@@ -46,6 +49,8 @@ public class RegisterHitsTaken : MonoBehaviour
             Transform transform_PARENT = other.gameObject.transform;
             Transform transformToSet = other.gameObject.transform;
             GameObject hitVFX_Clone = Instantiate(hitVFX_Prefab_Ref, transform_PARENT.position, Quaternion.identity);
+            attackSystemRef.audioSource.pitch = UnityEngine.Random.Range(1f - attackSystemRef.pitchVariance, 1f + attackSystemRef.pitchVariance);
+            attackSystemRef.audioSource.PlayOneShot(attackSystemRef.punch_AudioClip);
 
             healthSystemRef.AddOrSubToHealth(-25); // need to change thing to be data-driven
         }
