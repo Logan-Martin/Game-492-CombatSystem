@@ -158,7 +158,7 @@ public class MovementInput : MonoBehaviour {
                 desiredMoveDirection = forward * InputZ + right * InputX;
             }
         }
-        else
+        else // FOR ENEMY:
         {
             desiredMoveDirection = new Vector3(InputX, 0, InputZ);
         }

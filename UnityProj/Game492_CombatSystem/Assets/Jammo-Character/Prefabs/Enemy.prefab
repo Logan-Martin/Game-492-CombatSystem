@@ -2761,6 +2761,7 @@ MonoBehaviour:
   healthSystemRef: {fileID: 5150848743216915683}
   attackSystemRef: {fileID: 5783660753878219281}
   MovementInputRef: {fileID: 3911524810226998752}
+  audioSource: {fileID: 0}
   strToAllow: PlrAttackHitbox
   hitVFX_Prefab_Ref: {fileID: 8762405910555896786, guid: fcb74f28d107e284e80af037bfec14ca, type: 3}
 --- !u!54 &7353601734181788914
@@ -5508,6 +5509,7 @@ GameObject:
   - component: {fileID: 8921087605642141145}
   - component: {fileID: 5351851553226095313}
   - component: {fileID: 4994940340631295525}
+  - component: {fileID: -8657131879421831532}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Enemy
@@ -5667,6 +5669,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba99e2b3f9abab141a5e5594b68cf86b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStateSystem
+  navigationAvoidanceMode: 2
   plrRef: {fileID: 0}
   healthSyst_Ref: {fileID: 5150848743216915683}
   enemyTurnSyst_Ref: {fileID: 0}
@@ -5674,6 +5677,7 @@ MonoBehaviour:
   animator: {fileID: 3308064804408871469}
   movementInputScript: {fileID: 3911524810226998752}
   enemyWaveSystem_Ref: {fileID: 0}
+  navMeshAgent_Ref: {fileID: -8657131879421831532}
   dissolveShader_Helper_Ref: {fileID: 0}
   controller: {fileID: 439149783885943699}
 --- !u!114 &3911524810226998752
@@ -5835,6 +5839,28 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!195 &-8657131879421831532
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8446995266803930436}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.5
+  m_Speed: 3.5
+  m_Acceleration: 8
+  avoidancePriority: 50
+  m_AngularSpeed: 120
+  m_StoppingDistance: 0
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 2
+  m_BaseOffset: 0
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 4
 --- !u!1 &8802453204056976727
 GameObject:
   m_ObjectHideFlags: 0

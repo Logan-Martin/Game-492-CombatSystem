@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.AI;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.XR;
 
@@ -18,6 +19,14 @@ public class EnemyStateSystem : MonoBehaviour
         Dead,
     }
 
+    public enum EnemyNavigationAvoidanceMode
+    {
+        None,
+        BaseAvoidHazard,
+        NavMesh,
+    }
+
+    [SerializeField] private EnemyNavigationAvoidanceMode navigationAvoidanceMode = EnemyNavigationAvoidanceMode.NavMesh;
     private EnemyState currEnemyState = EnemyState.None ;
 
     [SerializeField] private GameObject plrRef;
@@ -31,6 +40,8 @@ public class EnemyStateSystem : MonoBehaviour
     [SerializeField] private Animator animator;
     [SerializeField] private MovementInput movementInputScript;
     [SerializeField] private EnemyWaveSystem enemyWaveSystem_Ref;
+    [SerializeField] private NavMeshAgent navMeshAgent_Ref;
+    
     [SerializeField] private DissolveShader_Helper dissolveShader_Helper_Ref;
     public event Action<GameObject> OnEnemyDeath;
 
@@ -40,7 +51,6 @@ public class EnemyStateSystem : MonoBehaviour
     private float distToChangeToWaitingForTurnState = 3f * 3f;
     
     Vector3 vectDirToTarg_Normalized = Vector3.zero;
-    private bool avoidHazards = true;
     private float distanceToStayAwayFromHazards = 3.0f;
     //
     // ---------- //
@@ -234,7 +244,18 @@ public class EnemyStateSystem : MonoBehaviour
                 }
                 else
                 {
-                    if (avoidHazards) { AvoidHazardLogic_Step(); }
+                    if (navigationAvoidanceMode == EnemyNavigationAvoidanceMode.BaseAvoidHazard) { AvoidHazardLogic_Step(); }
+
+                    if (navigationAvoidanceMode == EnemyNavigationAvoidanceMode.NavMesh)
+                    {
+                        //print("CHECK!");
+                        // NavMesh Step?
+                        // vectDirToTarg_Normalized // NOTE: this is on Update()
+                        navMeshAgent_Ref.SetDestination(positionToGoTo.transform.position);
+                        //vectDirToTarg_Normalized = (navMeshAgent_Ref.nextPosition - this.gameObject.transform.position).normalized; // I guess
+                        //navMeshAgent_Ref.velocity.normalized;
+                        vectDirToTarg_Normalized = navMeshAgent_Ref.desiredVelocity.normalized;
+                    }
 
                     movementInputScript.InputX = vectDirToTarg_Normalized.x;
                     movementInputScript.InputZ = vectDirToTarg_Normalized.z;
