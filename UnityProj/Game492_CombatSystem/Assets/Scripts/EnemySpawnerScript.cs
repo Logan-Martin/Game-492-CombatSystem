@@ -10,7 +10,8 @@ public class EnemySpawnerScript : MonoBehaviour
     public GameObject SpawnEnemy() // Returns spawned enemy
     {
         GameObject clonedObj = Instantiate(prefabObj, enemyFolder.transform);
-        clonedObj.transform.position = this.gameObject.transform.position;
+        clonedObj.transform.position = transform.position;
+        //print("Spawner location" + transform.position);
 
         EnemyStateSystem stateSystem = clonedObj.gameObject.GetComponent<EnemyStateSystem>();
         stateSystem.SetEnemyState(EnemyStateSystem.EnemyState.Spawning);  
