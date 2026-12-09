@@ -37,6 +37,8 @@ public class EnemyStateSystem : MonoBehaviour
     private float distToChangeToWaitingForTurnState = 3f * 3f;
     
     Vector3 vectDirToTarg_Normalized = Vector3.zero;
+    private bool avoidHazards = true;
+    private float distanceToStayAwayFromHazards = 3.0f;
     //
     // ---------- //
 
@@ -138,10 +140,37 @@ public class EnemyStateSystem : MonoBehaviour
         //SetEnemyState(EnemyState.Spawning);
     }
 
+
+    private void AvoidHazardLogic_Step() // Note: From GAME 330 lab #4: Flocking
+    {
+        GameObject[] hazards = GameObject.FindGameObjectsWithTag("EnemyHazard");
+
+        Vector3 avoidanceVector = Vector3.zero;
+        for (int i = 0; i < hazards.Length; ++i)
+        {
+            Vector3 vectorToHazard = hazards[i].transform.position - transform.position;
+            if (vectorToHazard.magnitude < distanceToStayAwayFromHazards)
+            {
+                Vector3 vectorAwayFromHazard = -vectorToHazard;
+                //note: This loop runs once for every hazard in the level
+                avoidanceVector += vectorAwayFromHazard;
+            }
+        }
+
+        if (avoidanceVector != Vector3.zero)
+        {
+            vectDirToTarg_Normalized.Normalize();
+            avoidanceVector.Normalize();
+
+            //note: Set desiredDirection = a mathmatical formula sums half of desiredDirection and half of avoidanceVector
+            vectDirToTarg_Normalized = (0.6f * vectDirToTarg_Normalized) + (0.4f * avoidanceVector);
+        }
+    }
+
     // Update is called once per frame
     void Update()
     {
-        if (currEnemyState != EnemyState.Dying && currEnemyState != EnemyState.Dead && currEnemyState != EnemyState.None)
+        if (currEnemyState != EnemyState.Dying && currEnemyState != EnemyState.Dead && currEnemyState != EnemyState.None && currEnemyState != EnemyState.WaitingForTurn)
         {
             vectDirToTarg_Normalized = (plrRef.transform.position - this.transform.position).normalized;
             distToPlr = (plrRef.transform.position - this.transform.position).sqrMagnitude;
@@ -164,6 +193,8 @@ public class EnemyStateSystem : MonoBehaviour
                 }
                 else
                 {
+                    if (avoidHazards) { AvoidHazardLogic_Step(); }
+
                     movementInputScript.InputX = vectDirToTarg_Normalized.x;
                     movementInputScript.InputZ = vectDirToTarg_Normalized.z;
                     movementInputScript.ToggleMovement(true);

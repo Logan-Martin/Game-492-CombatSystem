@@ -21,7 +21,7 @@ public class MovementInput : MonoBehaviour {
     //
     public bool isPlayerDodging = false;
     public bool needToStepAppliedRootMotion = false;
-    public float SPEED_AppRtMotion = 5f;
+    public float SPEED_AppRtMotion = 4f;
     public Vector3 appliedRootMotion_EndGoal;
     public float tSinceStarted_AppliedRootMotion = 0f;
     public float timeNeededToPassFor_AppRtMotion = 2f; // in secs
@@ -59,6 +59,7 @@ public class MovementInput : MonoBehaviour {
         if (toggle == false)
         {
             if (this.gameObject.CompareTag("Player")) { print("check toggle movement FALSE"); }
+            Speed = 0;
         }
         allowMovement = toggle;
     }

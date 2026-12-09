@@ -5687,7 +5687,7 @@ MonoBehaviour:
   attackSystem_Ref: {fileID: 5783660753878219281}
   isPlayerDodging: 0
   needToStepAppliedRootMotion: 0
-  SPEED_AppRtMotion: 10
+  SPEED_AppRtMotion: 6
   appliedRootMotion_EndGoal: {x: 0, y: 0, z: 0}
   tSinceStarted_AppliedRootMotion: 0
   timeNeededToPassFor_AppRtMotion: 2
