@@ -19,6 +19,7 @@ public class MovementInput : MonoBehaviour {
     public AttackSystem attackSystem_Ref;
     private HealthSystem healthSystem_Ref;
     //
+    public bool isPlayerDodging = false;
     public bool needToStepAppliedRootMotion = false;
     public float SPEED_AppRtMotion = 5f;
     public Vector3 appliedRootMotion_EndGoal;
@@ -86,7 +87,14 @@ public class MovementInput : MonoBehaviour {
                 return;
             }
 
-            transform.rotation = Quaternion.LookRotation(desiredMoveDirection); // snap
+            if (attackSystem_Ref.dodgeState != DodgeState.NotDodging) // if dodging
+            {
+                transform.rotation = Quaternion.LookRotation(-desiredMoveDirection); // snap
+            }
+            else
+            {
+                transform.rotation = Quaternion.LookRotation(desiredMoveDirection); // snap
+            }
             controller.Move(desiredMoveDirection * Time.deltaTime * SPEED_AppRtMotion);
         }
     }
