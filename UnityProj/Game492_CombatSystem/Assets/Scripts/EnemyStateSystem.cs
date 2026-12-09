@@ -70,6 +70,8 @@ public class EnemyStateSystem : MonoBehaviour
                     // coming from approaching, stop moving?
                     movementInputScript.InputX = 0; // ?
                     movementInputScript.InputZ = 0;
+
+                    //print("check toggle movement FALSE");
                     movementInputScript.ToggleMovement(false);
 
                     break;

@@ -2760,6 +2760,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RegisterHitsTaken
   healthSystemRef: {fileID: 5150848743216915683}
   attackSystemRef: {fileID: 5783660753878219281}
+  MovementInputRef: {fileID: 3911524810226998752}
   strToAllow: PlrAttackHitbox
   hitVFX_Prefab_Ref: {fileID: 8762405910555896786, guid: fcb74f28d107e284e80af037bfec14ca, type: 3}
 --- !u!54 &7353601734181788914
@@ -5646,6 +5647,7 @@ MonoBehaviour:
   lastAttackType: 0
   lastAnimPhase: 0
   dodgeState: 0
+  tSinceLastDodge: 0
 --- !u!114 &2205320790865364560
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5683,6 +5685,7 @@ MonoBehaviour:
   InputX: 0
   InputZ: 0
   attackSystem_Ref: {fileID: 5783660753878219281}
+  isPlayerDodging: 0
   needToStepAppliedRootMotion: 0
   SPEED_AppRtMotion: 10
   appliedRootMotion_EndGoal: {x: 0, y: 0, z: 0}

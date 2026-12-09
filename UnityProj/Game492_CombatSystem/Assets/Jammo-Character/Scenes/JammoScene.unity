@@ -3758,6 +3758,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RegisterHitsTaken
   healthSystemRef: {fileID: 5006512736820427415}
   attackSystemRef: {fileID: 5006512736820427412}
+  MovementInputRef: {fileID: 5006512736820427418}
   strToAllow: EnemyHitbox
   hitVFX_Prefab_Ref: {fileID: 8762405910555896786, guid: fcb74f28d107e284e80af037bfec14ca, type: 3}
 --- !u!1 &1736418408
@@ -5317,6 +5318,7 @@ MonoBehaviour:
   InputX: 0
   InputZ: 0
   attackSystem_Ref: {fileID: 5006512736820427412}
+  isPlayerDodging: 0
   needToStepAppliedRootMotion: 0
   SPEED_AppRtMotion: 10
   appliedRootMotion_EndGoal: {x: 0, y: 0, z: 0}

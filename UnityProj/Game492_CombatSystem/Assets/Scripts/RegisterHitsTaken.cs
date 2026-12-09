@@ -6,6 +6,7 @@ public class RegisterHitsTaken : MonoBehaviour
 {
     public HealthSystem healthSystemRef;
     public AttackSystem attackSystemRef;
+    public MovementInput MovementInputRef;
     string currentTag = "";
     public string strToAllow = "";
     // --- //
@@ -24,9 +25,23 @@ public class RegisterHitsTaken : MonoBehaviour
         if (healthSystemRef.GetHealth() > 0) // if alive check
         {
             if (attackSystemRef == null) { print("Error: no attackSystem script!");  return; }
-            if (attackSystemRef.dodgeState == DodgeState.Invincible ) { print("Returning early - dodged attack!");  return; }
+            if (attackSystemRef.dodgeState == DodgeState.Invincible ) { 
+                print("Returning early - dodged attack!");  
+                return; 
+            }
+            else if (attackSystemRef.dodgeState == DodgeState.DodgingButNotInvincible) // below means character did NOT dodge the attack
+            {
+                attackSystemRef.DodgeAnim_Leaving(); // clean up dodge because getting hit overrides leaving animationEvents
+            }
 
-            //print("took hit!");
+            if (attackSystemRef.lastAnimPhase != CustomAnimationPhaseType.LeavingPhase) // if not already leaving/cleaned up, clean it up
+            {
+                attackSystemRef.AttackAnim_Leaving();
+            }
+            if (MovementInputRef.needToStepAppliedRootMotion) // in the middle of applied root motion?, Force outta that
+            {
+                MovementInputRef.ForceResetAppliedRootMotionLogic();
+            }
 
             Transform transform_PARENT = other.gameObject.transform;
             Transform transformToSet = other.gameObject.transform;

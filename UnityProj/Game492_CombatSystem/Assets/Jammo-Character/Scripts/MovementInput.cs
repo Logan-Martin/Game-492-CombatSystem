@@ -56,6 +56,10 @@ public class MovementInput : MonoBehaviour {
     public void ToggleMovement(bool toggle)
     {
         //print("Toggling Movement!: " + toggle);
+        if (toggle == false)
+        {
+            if (this.gameObject.CompareTag("Player")) { print("check toggle movement FALSE"); }
+        }
         allowMovement = toggle;
     }
 
@@ -73,6 +77,13 @@ public class MovementInput : MonoBehaviour {
     }
 	
 
+    public void ForceResetAppliedRootMotionLogic()
+    {
+        needToStepAppliedRootMotion = false;
+        tSinceStarted_AppliedRootMotion = 0f;
+        blockRotationPlayer = false;
+    }
+
     private void CheckForAndStepAppliedRootMotion()
     {
         if (needToStepAppliedRootMotion == true)
@@ -80,10 +91,7 @@ public class MovementInput : MonoBehaviour {
             tSinceStarted_AppliedRootMotion += Time.deltaTime;
             if (tSinceStarted_AppliedRootMotion >= timeNeededToPassFor_AppRtMotion)
             {
-                needToStepAppliedRootMotion = false;
-                tSinceStarted_AppliedRootMotion = 0f;
-                blockRotationPlayer = false;
-                //print("done w/ applied root motion!");
+                ForceResetAppliedRootMotionLogic();
                 return;
             }
 
@@ -182,7 +190,13 @@ public class MovementInput : MonoBehaviour {
         Speed = new Vector2(InputX, InputZ).sqrMagnitude;
 
         //Physically move player
-        if (allowMovement)
+        bool condition_NotAttacking = attackSystem_Ref.lastAnimPhase == CustomAnimationPhaseType.LeavingPhase || attackSystem_Ref.lastAnimPhase == CustomAnimationPhaseType.None;
+        bool condition_NotDodging = attackSystem_Ref.dodgeState == DodgeState.NotDodging;
+
+        //bool isEnemy = this.gameObject.CompareTag("Enemy");
+        //bool condition_IsEnemy_And_IsInWaitingTurnPhase = isEnemy;
+
+        if (allowMovement && (condition_NotAttacking && condition_NotDodging))
         {
             if (Speed > allowPlayerRotation)
             {

@@ -39,7 +39,7 @@ public class DissolveShader_Helper : MonoBehaviour
             GameObject childGameObj = child.gameObject;
             if (childGameObj.CompareTag("Untagged") || childGameObj.CompareTag("PlayerEyes")) // not a hitbox or hurtbox, etc.
             {
-                print("test! - got pased tag check for Dissolve logic");
+                //print("test! - got pased tag check for Dissolve logic");
                 SkinnedMeshRenderer renderer = childGameObj.GetComponent<SkinnedMeshRenderer>();
                 if (renderer == null) { continue; }
                 // note: uses SkinMeshRenderer

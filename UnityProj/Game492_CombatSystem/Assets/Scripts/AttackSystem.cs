@@ -95,7 +95,8 @@ public class AttackSystem : MonoBehaviour
         lastAnimPhase = CustomAnimationPhaseType.StartingPhase;
         if (movementInputScript_Ref != null)
         {
-            movementInputScript_Ref.ToggleMovement(false);
+            //if (this.gameObject.CompareTag("Player")) { print("check toggle movement FALSE"); }
+            //movementInputScript_Ref.ToggleMovement(false);
 
             // get target
             if (attackTargetSystem_ScriptRef == null) // FOR ENEMY NOT PLAYER
@@ -161,10 +162,7 @@ public class AttackSystem : MonoBehaviour
     {
         lastAnimPhase = CustomAnimationPhaseType.LeavingPhase;
         //print(movementInputScript_Ref);
-        if (movementInputScript_Ref != null)
-        {
-            movementInputScript_Ref.ToggleMovement(true);
-        }
+        
         isThisCharCurrAttacking = false;
         // ---- //
         punchHitbox_L.SetActive(false);
@@ -224,13 +222,13 @@ public class AttackSystem : MonoBehaviour
         {
             // force fix it as a temp fix to the sometimes plr just breaks movement bc they're stuck in dodging
             dodgeState = DodgeState.NotDodging;
-            movementInputScript_Ref.ToggleMovement(true);
+            //movementInputScript_Ref.ToggleMovement(true);
         }
     }
     public void DoDodgeAction()
     {
-        print("dodging!");
-        movementInputScript_Ref.ToggleMovement(false);
+        if (this.gameObject.CompareTag("Player")) { print("check toggle movement FALSE"); }
+        //movementInputScript_Ref.ToggleMovement(false);
         tSinceLastDodge = Time.time;
 
         if (attackTargetSystem_ScriptRef == null) // FOR ENEMY NOT PLAYER
@@ -256,6 +254,6 @@ public class AttackSystem : MonoBehaviour
     public void DodgeAnim_Leaving() // called on end of Dodge/Backflip Animation
     {
         dodgeState = DodgeState.NotDodging;
-        movementInputScript_Ref.ToggleMovement(true);
+        //movementInputScript_Ref.ToggleMovement(true);
     } 
 }
