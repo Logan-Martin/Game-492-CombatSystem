@@ -6,7 +6,7 @@ Github Repo for my GAME 492 project, a 3d combat system inspired by Bayonetta.
 
 ### Updates:
 
-##### Most Recent Update:
+##### Most Recent Update: [12/9/2026]
 ```
 After Meeting Notes - For the Future!:
 - Describe systems more thoroughly, the specs, what i want from the systems rather than what the systems lend itself to or restrict me to as per Roblox
