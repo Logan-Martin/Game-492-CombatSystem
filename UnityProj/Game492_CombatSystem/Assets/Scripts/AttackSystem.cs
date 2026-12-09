@@ -31,6 +31,7 @@ public class AttackSystem : MonoBehaviour
     public Animator animator; //assuming i need this to change anims
                        // CharacterSkinController does ```animator.SetTrigger(str trigger);```
     public MovementInput movementInputScript_Ref; // Note: only for plr, Null checks in code when needed
+    public SetTimescaleHelper SetTimescaleHelperRef;
     public GameObject punchHitbox_R;
     public GameObject punchHitbox_L;
     public GameObject hurrKickHitbox;
@@ -69,6 +70,7 @@ public class AttackSystem : MonoBehaviour
     void Start()
     {
         animator = GetComponent<Animator>();
+        SetTimescaleHelperRef = gameObject.GetComponent<SetTimescaleHelper>();
 
         if (this.gameObject.CompareTag("Player"))
         {
@@ -169,6 +171,8 @@ public class AttackSystem : MonoBehaviour
         punchHitbox_L.SetActive(false);
         punchHitbox_R.SetActive(false);
         hurrKickHitbox.SetActive(false);
+
+        SetTimescaleHelperRef.SetTimescale(1);
 
         // ---- //
         //lastAttackType = AttackType.None; //? no cause logic on combo w/ timing

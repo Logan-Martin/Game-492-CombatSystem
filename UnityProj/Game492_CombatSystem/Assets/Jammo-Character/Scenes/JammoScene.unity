@@ -5565,6 +5565,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3541754002163558908, guid: bd6ee82c5e06b3f4f86113cbf8261ae1, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5006512736820427421}
+    - targetCorrespondingSourceObject: {fileID: 3541754002163558908, guid: bd6ee82c5e06b3f4f86113cbf8261ae1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5006512736820427422}
   m_SourcePrefab: {fileID: 100100000, guid: bd6ee82c5e06b3f4f86113cbf8261ae1, type: 3}
 --- !u!1 &4757836857439838591 stripped
 GameObject:
@@ -5600,6 +5603,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlrAttackSystem
   animator: {fileID: 5006512736820427414}
   movementInputScript_Ref: {fileID: 5006512736820427418}
+  SetTimescaleHelperRef: {fileID: 0}
   punchHitbox_R: {fileID: 2030743986}
   punchHitbox_L: {fileID: 553814202}
   hurrKickHitbox: {fileID: 1736418408}
@@ -5720,6 +5724,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlrMovementInput
   movementInputScript: {fileID: 5006512736820427418}
   playerInput_MovementVector: {x: 0, y: 0}
+--- !u!114 &5006512736820427422
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4757836857439838591}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f46475ee89dc5a40a1d2169c2d1fa45, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SetTimescaleHelper
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
