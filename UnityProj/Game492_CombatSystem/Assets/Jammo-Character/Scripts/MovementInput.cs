@@ -59,7 +59,7 @@ public class MovementInput : MonoBehaviour {
         if (toggle == false)
         {
             if (this.gameObject.CompareTag("Player")) { print("check toggle movement FALSE"); }
-            Speed = 0;
+            //Speed = 0;
         }
         allowMovement = toggle;
     }
@@ -198,8 +198,15 @@ public class MovementInput : MonoBehaviour {
         //bool isEnemy = this.gameObject.CompareTag("Enemy");
         //bool condition_IsEnemy_And_IsInWaitingTurnPhase = isEnemy;
 
-        if (allowMovement && (condition_NotAttacking && condition_NotDodging))
+        if (allowMovement)
         {
+            //if (!condition_NotAttacking || !condition_NotDodging) { 
+            //    print("issue?! | condition_NotAttacking: " + condition_NotAttacking + " | condition_NotDodging: " + condition_NotDodging); 
+            //    return; 
+            //}
+
+
+
             if (Speed > allowPlayerRotation)
             {
                 anim.SetFloat("Blend", Speed, StartAnimTime, Time.deltaTime);

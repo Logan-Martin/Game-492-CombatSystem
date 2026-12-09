@@ -228,9 +228,13 @@ public class AttackSystem : MonoBehaviour
     }
     public void DoDodgeAction()
     {
-        if (this.gameObject.CompareTag("Player")) { print("check toggle movement FALSE"); }
+        //if (this.gameObject.CompareTag("Player")) { print("check toggle movement FALSE"); }
         //movementInputScript_Ref.ToggleMovement(false);
         tSinceLastDodge = Time.time;
+        if (lastAnimPhase != CustomAnimationPhaseType.LeavingPhase) // if not already leaving/cleaned up, clean it up
+        {
+            AttackAnim_Leaving();
+        }
 
         if (attackTargetSystem_ScriptRef == null) // FOR ENEMY NOT PLAYER
         {
