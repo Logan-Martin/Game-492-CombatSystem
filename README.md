@@ -8,16 +8,24 @@ Github Repo for my GAME 492 project, a 3d combat system inspired by Bayonetta.
 
 ##### Most Recent Update:
 ```
-Ideas to do: [2:51 AM timestamp]
+Ideas to do:
 X Make dodge actually move player backwards 
 X Fix bug of getting hit during attack breaking player movement
-- Fix bug where attacking on spawn/1st time? plr hits the floor?
-- Fix bug where enemies spawn at same spawner for some reason instead of their designated spawn points [1 & 3 waves only?]
-- Juice it UP!
-	- Sound FX
-	- Slow time? w/ Animation Events like Lab 11 
-- Enemy Turn player positions around player waitingForAttack
-- !! NavMesh for enemies
+X Add Hazard avoidance from GAME 330 lab 3
+X Fix bug where attacking on spawn/1st time? plr hits the floor?
+X Fix bug where enemies spawn at same spawner for some reason instead of their designated spawn points
+X Fix bug where Dodging wouldn't clean up player attacks
+X Juice it UP!
+    X Sound FX [Punching, dodge]
+    X Slow time? w/ Animation Events like Lab 11 
+X Enemy Turn player positions around player waitingForAttack
+    - Notes: could do gameObj points?, have manager for if a spots taken, GetClosestOpenSpot() that can return NULL on spots full
+        - this logic called for move closer to player, IG, as in that EnemyState of approachTarget
+            - in Bayonetta, at least one enemy tries to get behind the player
+X NavMesh for enemies
+    - Note: can tweak settings in NavMeshAgent under Enemy Prefab
+- Resetting Ability for Player [Health, teleport?, reset waves]
+    - Reset waves is a bigger task
 ```
 
 <details>
