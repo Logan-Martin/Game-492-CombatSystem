@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem.XR;
 
 public class EnemySpawnerScript : MonoBehaviour
 {
@@ -10,8 +11,10 @@ public class EnemySpawnerScript : MonoBehaviour
     public GameObject SpawnEnemy() // Returns spawned enemy
     {
         GameObject clonedObj = Instantiate(prefabObj, enemyFolder.transform);
-        clonedObj.transform.position = transform.position;
-        //print("Spawner location" + transform.position);
+        CharacterController controller = clonedObj.GetComponent<CharacterController>();
+        controller.enabled = false;
+        controller.transform.position = transform.position;
+        controller.enabled = true;
 
         EnemyStateSystem stateSystem = clonedObj.gameObject.GetComponent<EnemyStateSystem>();
         stateSystem.SetEnemyState(EnemyStateSystem.EnemyState.Spawning);  

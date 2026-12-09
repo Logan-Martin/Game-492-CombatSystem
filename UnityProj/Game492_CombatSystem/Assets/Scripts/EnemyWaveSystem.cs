@@ -198,6 +198,8 @@ public class EnemyWaveSystem : MonoBehaviour
 
             foreach (GameObject child in local_spawnersList) // Get all spawners for this wave
             {
+                //print("SPAWNER ID: " + child.GetInstanceID());
+                //print("SPAWNER LOCATION: " + child.transform.position);
                 for (int i = 0; i < numOfEnemiesToSpawnPerSpawner; i++) // num of enemy to spawn at one spawner at once
                 {
                     EnemySpawnerScript enemySpawnerScript = child.GetComponent<EnemySpawnerScript>();
@@ -231,6 +233,11 @@ public class EnemyWaveSystem : MonoBehaviour
                         {
                             Debug.Log("ERROR?!");
                         }
+                        if (enemiesToSpawnPerSpawner_atOnce > 1)
+                        {
+                            print(">1 ADWJAKDJWAKWWKJA");
+                        }
+
                         Debug.Log(check);
 
                         totalEnemiesToSpawnThisWave = check;
