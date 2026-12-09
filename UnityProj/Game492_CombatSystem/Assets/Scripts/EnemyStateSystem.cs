@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.XR;
@@ -20,6 +21,8 @@ public class EnemyStateSystem : MonoBehaviour
     private EnemyState currEnemyState = EnemyState.None ;
 
     [SerializeField] private GameObject plrRef;
+    private GameObject PlayersEnemyPositionalSpotsFolder;
+    private GameObject positionToGoTo;
 
     // Enemy Variables:
     [SerializeField] private HealthSystem healthSyst_Ref;
@@ -66,12 +69,19 @@ public class EnemyStateSystem : MonoBehaviour
                     animator.SetTrigger("PlaySpawnAnim");
                     break;
                 case EnemyState.ApproachingTarg:
+                    PickPositionalLocationToGoTo();
                     enemyTurnSyst_Ref.AddEnemyToTurnSystemList(this.gameObject);
                     break;
                 case EnemyState.WaitingForTurn:
                     // coming from approaching, stop moving?
                     movementInputScript.InputX = 0; // ?
                     movementInputScript.InputZ = 0;
+
+                    if (positionToGoTo != plrRef)
+                    {
+                        positionToGoTo.GetComponent<BoolHelper>().value = false; // reset to not take up
+                        positionToGoTo = plrRef;
+                    }
 
                     //print("check toggle movement FALSE");
                     movementInputScript.ToggleMovement(false);
@@ -86,6 +96,10 @@ public class EnemyStateSystem : MonoBehaviour
                     break;
                 case EnemyState.Dying:
                     // RegisterHitsTaken -> HealthSystem -> Play Anim w/ Trigger -> Set Dying
+                    if (positionToGoTo != plrRef)
+                    {
+                        positionToGoTo.GetComponent<BoolHelper>().value = false; // let up on it
+                    }
                     enemyTurnSyst_Ref.RemoveEnemyFromTurnSystem(this.gameObject);
                     dissolveShader_Helper_Ref.Apply_And_Animate_DissolveMatToChildren(this.gameObject);
                     OnEnemyDeath?.Invoke(this.gameObject); // Event call, picked up by EnemyWaveSystem.cs
@@ -127,6 +141,9 @@ public class EnemyStateSystem : MonoBehaviour
     private void Start()
     {
         plrRef = GameObject.FindGameObjectWithTag("Player");
+        positionToGoTo = plrRef;
+        PlayersEnemyPositionalSpotsFolder = plrRef.transform.Find("EnemyPositionalFolder").gameObject;
+
         GameObject CustomGlobalSystemsGameObj = GameObject.FindGameObjectWithTag("CustomGlobalSystemsGameObjTag");
         enemyTurnSyst_Ref = CustomGlobalSystemsGameObj.GetComponent<EnemyTurnSyst>();
         enemyWaveSystem_Ref = CustomGlobalSystemsGameObj.GetComponent<EnemyWaveSystem>();
@@ -140,7 +157,31 @@ public class EnemyStateSystem : MonoBehaviour
         //SetEnemyState(EnemyState.Spawning);
     }
 
+    public GameObject PickPositionalLocationToGoTo() // defaults to plrRef if can't find
+    {
+        GameObject location = plrRef;
 
+        if (PlayersEnemyPositionalSpotsFolder)
+        {
+            foreach (Transform child in PlayersEnemyPositionalSpotsFolder.transform.Cast<Transform>().OrderBy(t => t.name))
+            {
+                GameObject local = child.gameObject;
+                BoolHelper boolHelper = local.GetComponent<BoolHelper>();
+                if (!boolHelper.value)
+                {
+                    location = local;
+                    boolHelper.value = true;
+
+                    print("Choosen location is: " + location.name);
+                    positionToGoTo = location;
+                    return local;
+                }                
+            }
+        }
+
+        print("Choosen location is: " + location.name);
+        return location;
+    }
     private void AvoidHazardLogic_Step() // Note: From GAME 330 lab #4: Flocking
     {
         GameObject[] hazards = GameObject.FindGameObjectsWithTag("EnemyHazard");
@@ -172,8 +213,8 @@ public class EnemyStateSystem : MonoBehaviour
     {
         if (currEnemyState != EnemyState.Dying && currEnemyState != EnemyState.Dead && currEnemyState != EnemyState.None && currEnemyState != EnemyState.WaitingForTurn)
         {
-            vectDirToTarg_Normalized = (plrRef.transform.position - this.transform.position).normalized;
-            distToPlr = (plrRef.transform.position - this.transform.position).sqrMagnitude;
+            vectDirToTarg_Normalized = (positionToGoTo.transform.position - this.transform.position).normalized;
+            distToPlr = (positionToGoTo.transform.position - this.transform.position).sqrMagnitude;
         }
 
 
